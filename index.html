@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary, My Love 🌸</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Quicksand & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FFF9F5',
+                        blush: '#FCE7E9',
+                        blushDeep: '#F5C6CB',
+                        terracotta: '#D97B6C',
+                        terracottaDark: '#B85D4E',
+                        lavender: '#EAE4F2',
+                        lavenderDeep: '#C8B8DB',
+                        cocoa: '#4A3B39',
+                        cocoaLight: '#7A6563',
+                    },
+                    animation: {
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'float-delayed': 'float 10s ease-in-out 3s infinite',
+                        'pulse-soft': 'pulseSoft 4s ease-in-out infinite',
+                        'spin-vinyl': 'spin 7s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-18px) rotate(4deg)' },
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { opacity: '0.6', transform: 'scale(1)' },
+                            '50%': { opacity: '0.9', transform: 'scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle styling for breathing circle, vinyl & smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FFF9F5;
+            color: #4A3B39;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(252, 231, 233, 0.95);
+            box-shadow: 0 12px 32px -10px rgba(217, 123, 108, 0.14);
+        }
+        .breathing-orb {
+            transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1), background-color 4s ease;
+        }
+        .vinyl-paused {
+            animation-play-state: paused !important;
+        }
+        /* Equalizer animation for Voice Note */
+        .eq-bar {
+            transition: height 0.18s ease;
+        }
+        .eq-active .eq-bar {
+            animation: eqBounce 0.75s ease-in-out infinite alternate;
+        }
+        @keyframes eqBounce {
+            0% { height: 22%; }
+            100% { height: 100%; }
+        }
+        .emoji-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            user-select: none;
+            animation: fallAndFade 3.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        @keyframes fallAndFade {
+            0% {
+                transform: translateY(-20px) scale(0.6) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 1;
+                transform: translateY(15vh) scale(1.1) rotate(15deg);
+            }
+            100% {
+                transform: translateY(105vh) scale(0.9) rotate(-25deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blush selection:text-cocoa relative min-h-screen">
+
+    <!-- ===================================================================== -->
+    <!-- TAP TO OPEN WELCOME OVERLAY (Unlocks smooth song autoplay on tap)     -->
+    <!-- ===================================================================== -->
+    <div id="welcome-overlay" class="fixed inset-0 z-50 bg-cream/95 backdrop-blur-xl flex items-center justify-center p-5 transition-opacity duration-700">
+        <div class="max-w-md w-full glass-card rounded-3xl p-8 text-center space-y-6 border-2 border-blushDeep/80 shadow-2xl">
+            <div class="w-20 h-20 mx-auto rounded-full bg-blush flex items-center justify-center text-4xl shadow-inner animate-float-slow">
+                💌
+            </div>
+            <div class="space-y-2">
+                <p class="text-xs font-bold uppercase tracking-widest text-terracotta">Special Delivery For You</p>
+                <h1 class="font-serif text-3xl font-bold text-cocoa">Happy Anniversary, My Love</h1>
+                <p class="text-sm text-cocoaLight leading-relaxed">
+                    Turn your volume up a little, get super comfortable, and tap below to open your anniversary surprise.
+                </p>
+            </div>
+            <button onclick="openAnniversaryGift()" class="w-full bg-gradient-to-r from-terracotta to-rose-400 hover:opacity-95 active:scale-95 text-white font-bold text-base py-4 px-6 rounded-2xl shadow-lg shadow-terracotta/25 transition-all flex items-center justify-center gap-2.5">
+                <span>✨</span>
+                <span>Tap to Open</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Ambient Background Orbs & Floating Decor -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-blush/70 blur-3xl animate-pulse-soft"></div>
+        <div class="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-lavender/70 blur-3xl animate-float-slow"></div>
+        <div class="absolute -bottom-24 left-1/4 w-80 h-80 rounded-full bg-orange-100/60 blur-3xl animate-float-delayed"></div>
+        
+        <!-- Subtle floating icons -->
+        <div class="absolute top-28 left-8 text-2xl opacity-30 animate-float-slow">🌸</div>
+        <div class="absolute top-64 right-10 text-2xl opacity-25 animate-float-delayed">✨</div>
+        <div class="absolute bottom-40 left-12 text-2xl opacity-25 animate-float-delayed">🥂</div>
+        <div class="absolute bottom-24 right-12 text-2xl opacity-30 animate-float-slow">💕</div>
+    </div>
+
+    <!-- Custom Toast Notification Box (Replaces alert) -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none w-[90%] max-w-sm">
+        <div class="bg-cocoa text-cream px-5 py-3.5 rounded-2xl shadow-xl flex items-center justify-center gap-2.5 text-sm font-medium text-center">
+            <span id="toast-icon">💕</span>
+            <span id="toast-message">Notification message</span>
+        </div>
+    </div>
+
+    <!-- Hidden Audio Elements (Configured via AUDIO_CONFIG in JS below) -->
+    <audio id="bg-song-audio" loop preload="auto"></audio>
+    <audio id="voice-note-audio" preload="auto"></audio>
+
+    <!-- Sticky Cozy Mini Bar -->
+    <header class="sticky top-0 z-40 px-4 pt-3 pb-2">
+        <div class="max-w-xl mx-auto glass-card rounded-3xl px-4 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="text-base">📻</span>
+                <span id="top-bar-status" class="text-xs font-bold text-cocoa truncate">Our Story FM • Anniversary Edition</span>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <!-- Quick Memories Page Button -->
+                <button id="nav-memories-btn" onclick="openMemoriesPage()" class="text-xs font-semibold px-3 py-1.5 rounded-2xl border border-blushDeep bg-blush/70 hover:bg-blush text-terracottaDark transition-all flex items-center gap-1">
+                    <span>📸</span>
+                    <span>Memories</span>
+                </button>
+
+                <!-- Rain Ambience Toggle -->
+                <button id="rain-toggle-btn" onclick="toggleRainAmbience()" class="text-xs font-semibold px-3 py-1.5 rounded-2xl border border-lavenderDeep/80 bg-lavender/50 hover:bg-lavender text-cocoa transition-all flex items-center gap-1.5">
+                    <span id="rain-icon">🌧️</span>
+                    <span id="rain-label">Rain: Off</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN ANNIVERSARY PAGE                                                 -->
+    <!-- ===================================================================== -->
+    <main id="main-page" class="relative z-10 max-w-xl mx-auto px-4 pt-3 pb-20 space-y-7">
+
+        <!-- 1. Hero Welcome Section -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 text-center space-y-5 relative overflow-hidden">
+            <div class="inline-flex items-center gap-2 bg-lavender/80 text-cocoa text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
+                <span>🥂</span>
+                <span>Celebrating Us</span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa leading-tight">
+                Happy Anniversary, My Love 🌸
+            </h1>
+
+            <p class="text-cocoaLight text-base sm:text-lg leading-relaxed max-w-md mx-auto">
+                Every single day with you has been my favorite chapter. Thank you for filling my life with so much warmth, laughter, and the kind of love that feels like home.
+            </p>
+
+            <!-- Little Anniversary Note Pill -->
+            <div class="bg-cream/90 border border-blushDeep/60 rounded-2xl p-4 text-sm text-cocoa leading-relaxed">
+                <span class="font-bold text-terracottaDark">✨ Little Anniversary Note:</span> No matter how busy life gets, you are always my favorite person to come back to. Today is all about celebrating you and us!
+            </div>
+
+            <!-- Virtual Hug & Kiss Trigger -->
+            <div class="pt-1 space-y-3">
+                <button onclick="sendVirtualHug()" class="w-full sm:w-auto bg-gradient-to-r from-terracotta to-rose-400 hover:opacity-95 active:scale-95 text-white font-bold text-base px-7 py-3.5 rounded-2xl shadow-md shadow-terracotta/20 transition-all inline-flex items-center justify-center gap-2">
+                    <span>🫂</span>
+                    <span>Tap for a Virtual Hug & Kiss</span>
+                </button>
+                <p id="hug-counter-text" class="text-xs text-cocoaLight font-medium opacity-0 transition-opacity duration-300">
+                    Sending all my love straight to you 💕
+                </p>
+            </div>
+        </section>
+
+        <!-- 1.5 Click to Open Gallery Button (Sample 1: Soft Romantic Gradient Pill) -->
+        <div class="flex justify-center py-1">
+            <button onclick="openMemoriesPage()" class="bg-gradient-to-r from-terracotta to-rose-400 hover:scale-105 active:scale-95 text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-terracotta/30 transition-all inline-flex items-center justify-center gap-2.5">
+                <span>📸</span>
+                <span>Click to Open Gallery</span>
+                <span>✨</span>
+            </button>
+        </div>
+
+        <!-- 2. DUAL AUDIO LOUNGE: Spinning Vinyl Song + Dedicated Voice Note -->
+        <section class="glass-card rounded-3xl p-6 sm:p-7 space-y-5">
+            <div class="text-center space-y-1">
+                <h2 class="font-serif text-2xl font-bold text-cocoa">Our Soundtrack Lounge 🎧</h2>
+                <p class="text-xs sm:text-sm text-cocoaLight">Our song plays in the background—and pauses automatically when you listen to my voice note.</p>
+            </div>
+
+            <!-- Card A: Background Song Vinyl Player -->
+            <div class="bg-cream/95 border border-blushDeep/80 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
+                <!-- Spinning Vinyl Disc -->
+                <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+                    <div id="vinyl-disc" class="w-20 h-20 rounded-full bg-gradient-to-tr from-zinc-900 via-zinc-700 to-zinc-800 shadow-md flex items-center justify-center animate-spin-vinyl vinyl-paused border-2 border-zinc-600">
+                        <!-- Vinyl grooves -->
+                        <div class="w-14 h-14 rounded-full border border-zinc-600/40 flex items-center justify-center">
+                            <!-- Pink Center Label -->
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-terracotta to-rose-300 flex items-center justify-center shadow-inner">
+                                <div class="w-2 h-2 rounded-full bg-cream"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Song Info & Controls -->
+                <div class="flex-1 text-center sm:text-left min-w-0 space-y-2 w-full">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta">Now Spinning</span>
+                        <h3 id="song-title-display" class="font-bold text-base text-cocoa truncate">Our Song 💕</h3>
+                        <p id="song-substatus" class="text-xs text-cocoaLight">Ready to play</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-0.5">
+                        <button id="song-toggle-btn" onclick="toggleBackgroundSong()" class="bg-cocoa hover:bg-cocoa/90 active:scale-95 text-cream text-xs font-bold px-4 py-2 rounded-xl transition-all flex items-center gap-1.5">
+                            <span id="song-btn-icon">▶️</span>
+                            <span id="song-btn-label">Play Song</span>
+                        </button>
+
+                        <!-- Optional File Picker for Testing/Customizing Song -->
+                        <label for="pick-song-file" class="cursor-pointer bg-blush/80 hover:bg-blush text-terracottaDark text-xs font-semibold px-3 py-2 rounded-xl transition-colors">
+                            Change Song
+                        </label>
+                        <input type="file" id="pick-song-file" accept="audio/*" class="hidden" onchange="handleCustomSongFile(event)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card B: Dedicated Voice Note Card (Auto-pauses Background Song!) -->
+            <div id="voicenote-card" class="bg-gradient-to-r from-blush/80 via-lavender/60 to-blush/80 border-2 border-terracotta/40 rounded-2xl p-4 sm:p-5 space-y-3.5 transition-all">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-11 h-11 rounded-2xl bg-terracotta text-white flex items-center justify-center text-xl shadow-sm shrink-0">
+                            🎙️
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-terracottaDark">Personal Voice Note</span>
+                                <span class="inline-block w-2 h-2 rounded-full bg-terracotta animate-ping"></span>
+                            </div>
+                            <h3 id="vn-title-display" class="font-bold text-sm sm:text-base text-cocoa truncate">A Little Anniversary Message 💌</h3>
+                        </div>
+                    </div>
+
+                    <!-- Optional File Picker for Voice Note -->
+                    <label for="pick-vn-file" class="cursor-pointer bg-white/80 hover:bg-white text-cocoa text-[11px] font-semibold px-2.5 py-1.5 rounded-xl border border-blushDeep shrink-0 transition-colors" title="Load a voice note audio file">
+                        Load VN
+                    </label>
+                    <input type="file" id="pick-vn-file" accept="audio/*" class="hidden" onchange="handleCustomVoiceNoteFile(event)">
+                </div>
+
+                <!-- Animated 12-Bar Audio Waveform -->
+                <div id="vn-waveform" class="h-9 bg-white/70 rounded-xl px-4 flex items-center justify-center gap-1.5 border border-white">
+                    <span class="eq-bar w-1.5 bg-terracotta rounded-full" style="height: 28%; animation-delay: 0.05s;"></span>
+                    <span class="eq-bar w-1.5 bg-rose-400 rounded-full" style="height: 55%; animation-delay: 0.2s;"></span>
+                    <span class="eq-bar w-1.5 bg-terracotta rounded-full" style="height: 80%; animation-delay: 0.35s;"></span>
+                    <span class="eq-bar w-1.5 bg-lavenderDeep rounded-full" style="height: 40%; animation-delay: 0.1s;"></span>
+                    <span class="eq-bar w-1.5 bg-terracotta rounded-full" style="height: 90%; animation-delay: 0.45s;"></span>
+                    <span class="eq-bar w-1.5 bg-rose-400 rounded-full" style="height: 60%; animation-delay: 0.25s;"></span>
+                    <span class="eq-bar w-1.5 bg-terracotta rounded-full" style="height: 100%; animation-delay: 0.15s;"></span>
+                    <span class="eq-bar w-1.5 bg-lavenderDeep rounded-full" style="height: 50%; animation-delay: 0.4s;"></span>
+                    <span class="eq-bar w-1.5 bg-terracotta rounded-full" style="height: 75%; animation-delay: 0.3s;"></span>
+                    <span class="eq-bar w-1.5 bg-rose-400 rounded-full" style="height: 35%; animation-delay: 0.5s;"></span>
+                    <span class="eq-bar w-1.5 bg-terracotta rounded-full" style="height: 65%; animation-delay: 0.12s;"></span>
+                    <span class="eq-bar w-1.5 bg-rose-400 rounded-full" style="height: 30%; animation-delay: 0.28s;"></span>
+                </div>
+
+                <!-- Dedicated Voice Note Play/Pause Button -->
+                <button id="vn-toggle-btn" onclick="toggleVoiceNote()" class="w-full bg-terracotta hover:bg-terracottaDark active:scale-[0.98] text-white font-bold text-sm py-3 px-5 rounded-xl shadow-md shadow-terracotta/20 transition-all flex items-center justify-center gap-2">
+                    <span id="vn-btn-icon">▶️</span>
+                    <span id="vn-btn-label">Play Voice Note (Pauses Music)</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. Interactive Anniversary Date & Wish Menu -->
+        <section class="glass-card rounded-3xl p-6 sm:p-7 space-y-5">
+            <div class="text-center space-y-1.5">
+                <h2 class="font-serif text-2xl font-bold text-cocoa">Anniversary Date & Wish Menu 🥂</h2>
+                <p class="text-sm text-cocoaLight">Tap everything you want us to do together—your wish is my command!</p>
+            </div>
+
+            <!-- Grid of Romantic Vouchers -->
+            <div id="wish-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Cards injected via JS for clean state management -->
+            </div>
+
+            <!-- Live Wish List Summary Box -->
+            <div class="bg-cream rounded-2xl p-4 sm:p-5 border border-blushDeep/70 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-sm text-cocoa flex items-center gap-1.5">
+                        <span>💌</span>
+                        <span>Your Anniversary Wish List (<span id="wish-count">0</span> selected)</span>
+                    </h3>
+                    <button onclick="clearWishes()" id="clear-btn" class="text-xs text-cocoaLight hover:text-terracotta underline hidden">
+                        Reset
+                    </button>
+                </div>
+
+                <div id="wish-list-container" class="text-sm text-cocoaLight italic py-1">
+                    Tap any date or treat above to build your anniversary wish list...
+                </div>
+
+                <button onclick="copyWishList()" id="copy-wish-btn" disabled class="w-full py-3 px-4 rounded-2xl font-bold text-sm transition-all flex items-center justify-center gap-2 bg-blush text-cocoaLight cursor-not-allowed">
+                    <span>📋</span>
+                    <span>Copy Wish List to Send to Me</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. Reasons I Love You Jar -->
+        <section class="glass-card rounded-3xl p-6 sm:p-7 text-center space-y-5 bg-gradient-to-b from-white/80 to-lavender/30">
+            <div class="space-y-1">
+                <h2 class="font-serif text-2xl font-bold text-cocoa">Reasons I Love You Jar ✨</h2>
+                <p class="text-sm text-cocoaLight">Just a few of the million little things that make me fall for you every day.</p>
+            </div>
+
+            <div class="bg-white/90 rounded-2xl p-6 border border-lavenderDeep/50 min-h-[120px] flex items-center justify-center shadow-sm">
+                <p id="reason-text" class="font-serif italic text-lg sm:text-xl text-cocoa leading-relaxed transition-opacity duration-300">
+                    “I love the way your laugh can instantly turn my worst day into my favorite memory.”
+                </p>
+            </div>
+
+            <button onclick="nextReason()" class="bg-lavenderDeep/40 hover:bg-lavenderDeep/60 active:scale-95 text-cocoa font-bold text-sm px-6 py-3 rounded-2xl transition-all inline-flex items-center gap-2">
+                <span>🪄</span>
+                <span>Tap for Another Reason</span>
+            </button>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-cocoaLight pt-2 pb-6 space-y-1">
+            <p>Made with all my heart, endless love, and a lifetime to go 💕</p>
+            <p>Happy Anniversary, my forever favorite 🥂</p>
+        </footer>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- SEPARATE "PHOTOS & VIDEOS ONLY" PAGE (#memories)                      -->
+    <!-- ===================================================================== -->
+    <section id="memories-page" class="hidden relative z-10 max-w-3xl mx-auto px-4 pt-3 pb-20 space-y-6">
+        <!-- Top Navigation & Upload Bar -->
+        <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+            <button onclick="backToMainPage()" class="bg-cream hover:bg-blush/60 active:scale-95 text-cocoa font-bold text-xs sm:text-sm px-4 py-2.5 rounded-2xl border border-blushDeep transition-all flex items-center gap-2">
+                <span>←</span>
+                <span>Back to Anniversary Gift</span>
+            </button>
+
+            <label for="add-media-input" class="cursor-pointer bg-gradient-to-r from-terracotta to-rose-400 hover:opacity-95 active:scale-95 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-sm transition-all flex items-center gap-1.5">
+                <span>+ Add Photos / Videos</span>
+            </label>
+            <input type="file" id="add-media-input" accept="image/*,video/*" multiple class="hidden" onchange="handleMediaUpload(event)">
+        </div>
+
+        <!-- Gallery Header -->
+        <div class="text-center space-y-1.5 px-2">
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa">Our Memories 📸🎥</h1>
+            <p class="text-sm text-cocoaLight">Just our favorite moments together—tap any photo to view full screen.</p>
+        </div>
+
+        <!-- Photos & Videos Grid -->
+        <div id="memories-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Media cards injected via JS -->
+        </div>
+    </section>
+
+    <!-- Full-Screen Photo Lightbox -->
+    <div id="photo-lightbox" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-cocoa/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="relative max-w-3xl w-full flex flex-col items-center space-y-3">
+            <button onclick="closeLightbox()" class="self-end bg-white/90 hover:bg-white text-cocoa font-bold text-xs px-4 py-2 rounded-full shadow-lg">
+                ✕ Close
+            </button>
+            <img id="lightbox-img" src="" alt="Memory" class="max-h-[78vh] w-auto max-w-full rounded-2xl shadow-2xl object-contain border-2 border-white/20">
+            <p id="lightbox-caption" class="text-cream text-sm font-medium text-center px-4"></p>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           EASY CONFIGURATION: SET YOUR SONG & VOICE NOTE FILES HERE!
+           Put "song.mp3" and "voicenote.mp3" (or .m4a) in the same folder as
+           this HTML file, OR paste direct online .mp3 links below.
+           ===================================================================== */
+        const AUDIO_CONFIG = {
+            songSrc: 'song.mp3',               // <-- Your specific background song file or URL
+            songTitle: 'Our Song 💕',          // <-- Display title for the song
+            voiceNoteSrc: 'voicenote.mp3',     // <-- Your recorded voice note file or URL
+            voiceNoteTitle: 'A Little Anniversary Message 💌'
+        };
+
+        /* =====================================================================
+           EASY MEDIA CONFIGURATION: ADD YOUR PHOTOS & VIDEOS HERE!
+           Put your files (e.g. "photo1.jpg", "video1.mp4") in the same folder
+           as this HTML file, OR tap "+ Add Photos / Videos" on the Memories page.
+           ===================================================================== */
+        const MEDIA_CONFIG = [
+            {
+                type: 'photo',
+                baseName: 'photo1',
+                src: 'photo1.jpg',
+                caption: 'One of my favorite moments with you 🌸'
+            },
+            {
+                type: 'photo',
+                baseName: 'photo2',
+                src: 'photo2.jpg',
+                caption: 'Still smiling just thinking about this day ✨'
+            },
+            {
+                type: 'photo',
+                baseName: 'photo3',
+                src: 'photo3.jpg',
+                caption: 'Forever my favorite person 💕'
+            },
+            {
+                type: 'photo',
+                baseName: 'photo4',
+                src: 'photo4.jpg',
+                caption: 'My favorite view every single time 🌷'
+            },
+            {
+                type: 'photo',
+                baseName: 'photo5',
+                src: 'photo5.jpg',
+                caption: 'Laughter, sunshine, and you ☀️'
+            },
+            {
+                type: 'photo',
+                baseName: 'photo6',
+                src: 'photo6.jpg',
+                caption: 'A memory I’ll keep forever 💌'
+            },
+            {
+                type: 'photo',
+                baseName: 'photo7',
+                src: 'photo7.jpg',
+                caption: 'Right where I want to be 🥂'
+            },
+            {
+                type: 'photo',
+                baseName: 'photo8',
+                src: 'photo8.jpg',
+                caption: 'You make every moment magic ✨'
+            },
+            {
+                type: 'photo',
+                baseName: 'photo9',
+                src: 'photo9.jpg',
+                caption: 'Here’s to us always 💕'
+            },
+            {
+                type: 'video',
+                src: 'video1.mp4',
+                caption: 'Our little clip 🎥💕'
+            }
+        ];
+
+        /* =====================================================================
+           1. DUAL AUDIO ENGINE (Background Song + Voice Note Auto-Ducking + Rain)
+           ===================================================================== */
+        const bgAudio = document.getElementById('bg-song-audio');
+        const vnAudio = document.getElementById('voice-note-audio');
+
+        let audioCtx = null;
+        let isSongPlaying = false;
+        let isVoiceNotePlaying = false;
+        let wasSongPlayingBeforeVN = false;
+        let usingSynthFallback = false;
+        let synthInterval = null;
+        let noteIndex = 0;
+
+        // Rain ambience nodes
+        let isRainOn = false;
+        let rainGainNode = null;
+        let rainSourceNode = null;
+
+        // Initialize configured sources
+        if (bgAudio) bgAudio.src = AUDIO_CONFIG.songSrc;
+        if (vnAudio) vnAudio.src = AUDIO_CONFIG.voiceNoteSrc;
+        const songTitleEl = document.getElementById('song-title-display');
+        const vnTitleEl = document.getElementById('vn-title-display');
+        if (songTitleEl) songTitleEl.textContent = AUDIO_CONFIG.songTitle;
+        if (vnTitleEl) vnTitleEl.textContent = AUDIO_CONFIG.voiceNoteTitle;
+
+        const melodyNotes = [349.23, 440.00, 523.25, 587.33, 523.25, 440.00, 392.00, 440.00, 349.23, 293.66];
+
+        function ensureAudioContext() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playMusicBoxNote(freq) {
+            if (!audioCtx || isVoiceNotePlaying) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.07, now + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.3);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 2.4);
+        }
+
+        function startSynthFallback() {
+            ensureAudioContext();
+            usingSynthFallback = true;
+            if (synthInterval) clearInterval(synthInterval);
+            playMusicBoxNote(melodyNotes[noteIndex % melodyNotes.length]);
+            noteIndex++;
+            synthInterval = setInterval(() => {
+                playMusicBoxNote(melodyNotes[noteIndex % melodyNotes.length]);
+                noteIndex++;
+            }, 1350);
+        }
+
+        function stopSynthFallback() {
+            if (synthInterval) {
+                clearInterval(synthInterval);
+                synthInterval = null;
+            }
+        }
+
+        function fadeAudio(audioEl, targetVolume, durationMs = 450, onComplete = null) {
+            const startVol = audioEl.volume;
+            const steps = 15;
+            const stepTime = durationMs / steps;
+            const volStep = (targetVolume - startVol) / steps;
+            let currentStep = 0;
+
+            const timer = setInterval(() => {
+                currentStep++;
+                const nextVol = Math.min(1, Math.max(0, startVol + volStep * currentStep));
+                audioEl.volume = nextVol;
+
+                if (currentStep >= steps) {
+                    clearInterval(timer);
+                    audioEl.volume = targetVolume;
+                    if (onComplete) onComplete();
+                }
+            }, stepTime);
+        }
+
+        function updateSongUI(playing, subtitleText) {
+            const vinyl = document.getElementById('vinyl-disc');
+            const icon = document.getElementById('song-btn-icon');
+            const label = document.getElementById('song-btn-label');
+            const sub = document.getElementById('song-substatus');
+
+            if (playing) {
+                if (vinyl) vinyl.classList.remove('vinyl-paused');
+                if (icon) icon.textContent = '⏸️';
+                if (label) label.textContent = 'Pause Song';
+                if (sub) sub.textContent = subtitleText || 'Playing softly in background ✨';
+            } else {
+                if (vinyl) vinyl.classList.add('vinyl-paused');
+                if (icon) icon.textContent = '▶️';
+                if (label) label.textContent = 'Play Song';
+                if (sub) sub.textContent = subtitleText || 'Paused';
+            }
+        }
+
+        function startBackgroundSong() {
+            isSongPlaying = true;
+            bgAudio.volume = 0.05;
+
+            bgAudio.play().then(() => {
+                usingSynthFallback = false;
+                fadeAudio(bgAudio, 0.55, 700);
+                updateSongUI(true, 'Playing softly in background ✨');
+            }).catch(() => {
+                startSynthFallback();
+                updateSongUI(true, 'Cozy Lullaby Mode (Tap "Change Song" to pick MP3)');
+            });
+        }
+
+        function pauseBackgroundSong(reasonText = 'Paused') {
+            isSongPlaying = false;
+            if (!usingSynthFallback) {
+                fadeAudio(bgAudio, 0, 350, () => {
+                    bgAudio.pause();
+                });
+            } else {
+                stopSynthFallback();
+            }
+            updateSongUI(false, reasonText);
+        }
+
+        function toggleBackgroundSong() {
+            if (isVoiceNotePlaying) {
+                stopVoiceNote(false);
+            }
+
+            if (!isSongPlaying) {
+                startBackgroundSong();
+            } else {
+                pauseBackgroundSong('Paused');
+            }
+        }
+
+        function openAnniversaryGift() {
+            const overlay = document.getElementById('welcome-overlay');
+            if (overlay) {
+                overlay.style.opacity = '0';
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                }, 650);
+            }
+            startBackgroundSong();
+        }
+
+        /* =====================================================================
+           2. DEDICATED VOICE NOTE CONTROLLER (Auto-Pauses & Resumes Music!)
+           ===================================================================== */
+        function setVoiceNoteUI(playing) {
+            const waveform = document.getElementById('vn-waveform');
+            const btnIcon = document.getElementById('vn-btn-icon');
+            const btnLabel = document.getElementById('vn-btn-label');
+            const card = document.getElementById('voicenote-card');
+
+            if (playing) {
+                if (waveform) waveform.classList.add('eq-active');
+                if (btnIcon) btnIcon.textContent = '⏸️';
+                if (btnLabel) btnLabel.textContent = 'Pause Voice Note';
+                if (card) card.classList.add('ring-4', 'ring-terracotta/30');
+            } else {
+                if (waveform) waveform.classList.remove('eq-active');
+                if (btnIcon) btnIcon.textContent = '▶️';
+                if (btnLabel) btnLabel.textContent = 'Play Voice Note (Pauses Music)';
+                if (card) card.classList.remove('ring-4', 'ring-terracotta/30');
+            }
+        }
+
+        function playVoiceNote() {
+            if (isSongPlaying) {
+                wasSongPlayingBeforeVN = true;
+                pauseBackgroundSong('Paused while you listen to voice note 🎙️');
+            }
+
+            vnAudio.volume = 1.0;
+            vnAudio.play().then(() => {
+                isVoiceNotePlaying = true;
+                setVoiceNoteUI(true);
+                showToast('Listening to your voice note... 🎙️💕', '💌');
+            }).catch(() => {
+                isVoiceNotePlaying = false;
+                setVoiceNoteUI(false);
+                showToast('Add "voicenote.mp3" or tap "Load VN" to pick a recording! 🎙️', '💡');
+                if (wasSongPlayingBeforeVN) {
+                    wasSongPlayingBeforeVN = false;
+                    startBackgroundSong();
+                }
+            });
+        }
+
+        function stopVoiceNote(resumeMusic = true) {
+            vnAudio.pause();
+            isVoiceNotePlaying = false;
+            setVoiceNoteUI(false);
+
+            if (resumeMusic && wasSongPlayingBeforeVN) {
+                wasSongPlayingBeforeVN = false;
+                startBackgroundSong();
+            }
+        }
+
+        function toggleVoiceNote() {
+            if (!isVoiceNotePlaying) {
+                playVoiceNote();
+            } else {
+                stopVoiceNote(true);
+            }
+        }
+
+        if (vnAudio) {
+            vnAudio.addEventListener('ended', () => {
+                vnAudio.currentTime = 0;
+                isVoiceNotePlaying = false;
+                setVoiceNoteUI(false);
+                showToast('Voice note finished—resuming your song 💕', '🎶');
+
+                if (wasSongPlayingBeforeVN) {
+                    wasSongPlayingBeforeVN = false;
+                    startBackgroundSong();
+                }
+            });
+        }
+
+        function handleCustomSongFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            stopSynthFallback();
+            bgAudio.src = URL.createObjectURL(file);
+            const cleanName = file.name.replace(/\.[^/.]+$/, '');
+            document.getElementById('song-title-display').textContent = cleanName;
+            if (isVoiceNotePlaying) stopVoiceNote(false);
+            startBackgroundSong();
+            showToast(`Loaded "${cleanName}"! 🎶`, '💿');
+        }
+
+        function handleCustomVoiceNoteFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            vnAudio.src = URL.createObjectURL(file);
+            const cleanName = file.name.replace(/\.[^/.]+$/, '');
+            document.getElementById('vn-title-display').textContent = cleanName;
+            playVoiceNote();
+        }
+
+        /* =====================================================================
+           3. COZY RAIN AMBIENCE GENERATOR
+           ===================================================================== */
+        function toggleRainAmbience() {
+            const btn = document.getElementById('rain-toggle-btn');
+            const label = document.getElementById('rain-label');
+
+            if (!isRainOn) {
+                ensureAudioContext();
+                const bufferSize = audioCtx.sampleRate * 3;
+                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                let lastOut = 0.0;
+                for (let i = 0; i < bufferSize; i++) {
+                    const white = Math.random() * 2 - 1;
+                    output[i] = (lastOut + (0.04 * white)) / 1.04;
+                    lastOut = output[i];
+                    output[i] *= 2.5;
+                }
+
+                rainSourceNode = audioCtx.createBufferSource();
+                rainSourceNode.buffer = noiseBuffer;
+                rainSourceNode.loop = true;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 650;
+
+                rainGainNode = audioCtx.createGain();
+                rainGainNode.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                rainGainNode.gain.exponentialRampToValueAtTime(0.18, audioCtx.currentTime + 1.0);
+
+                rainSourceNode.connect(filter);
+                filter.connect(rainGainNode);
+                rainGainNode.connect(audioCtx.destination);
+                rainSourceNode.start();
+
+                isRainOn = true;
+                if (label) label.textContent = 'Rain: On';
+                if (btn) btn.classList.add('bg-lavenderDeep/60', 'border-terracotta/50');
+                showToast('Gentle window rain turned on 🌧️', '☕');
+            } else {
+                if (rainSourceNode) {
+                    try { rainSourceNode.stop(); } catch (e) {}
+                    rainSourceNode.disconnect();
+                    rainSourceNode = null;
+                }
+                isRainOn = false;
+                if (label) label.textContent = 'Rain: Off';
+                if (btn) btn.classList.remove('bg-lavenderDeep/60', 'border-terracotta/50');
+            }
+        }
+
+        /* =====================================================================
+           4. VIRTUAL HUG & FLOATING EMOJI SHOWER
+           ===================================================================== */
+        let hugCount = 0;
+        const hugMessages = [
+            "Sending a giant, gentle bear hug & kiss right through your screen! 🧸💕",
+            "Wrapping you in the warmest virtual blanket right now! 🧣✨",
+            "Another squeeze! Every day with you is my favorite 🌸",
+            "Unlimited hugs & kisses unlocked for our anniversary! 💕"
+        ];
+
+        function sendVirtualHug() {
+            hugCount++;
+            const counterText = document.getElementById('hug-counter-text');
+            if (counterText) {
+                counterText.textContent = `${hugMessages[(hugCount - 1) % hugMessages.length]} (Hugs sent: ${hugCount})`;
+                counterText.classList.remove('opacity-0');
+            }
+
+            const emojis = ['💕', '🥂', '🌸', '✨', '🫂', '😘', '💌', '🌷'];
+            for (let i = 0; i < 24; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.className = 'emoji-particle';
+                    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    el.style.left = Math.random() * 94 + 'vw';
+                    el.style.top = '-30px';
+                    el.style.fontSize = (Math.random() * 14 + 20) + 'px';
+                    el.style.animationDuration = (Math.random() * 1.5 + 2.4) + 's';
+                    document.body.appendChild(el);
+
+                    setTimeout(() => el.remove(), 4000);
+                }, i * 70);
+            }
+        }
+
+        /* =====================================================================
+           5. INTERACTIVE ANNIVERSARY DATE & WISH MENU
+           ===================================================================== */
+        const wishItems = [
+            {
+                id: 'dinner',
+                emoji: '🕯️',
+                title: 'Candlelight Dinner Date',
+                desc: 'Your favorite restaurant or a homemade meal by me',
+                reply: 'Reservation for two, coming right up! 🥂'
+            },
+            {
+                id: 'movie',
+                emoji: '🍿',
+                title: 'Cozy Movie & Cuddle Night',
+                desc: 'Blanket fort, snacks, and your pick of movies',
+                reply: 'Popcorn & cuddles officially scheduled! 🎬'
+            },
+            {
+                id: 'drive',
+                emoji: '🚗',
+                title: 'Late Night Drive & Music',
+                desc: 'Just us, our playlist, and nowhere to be',
+                reply: 'Playlist queued—shotgun is all yours! 🎶'
+            },
+            {
+                id: 'dessert',
+                emoji: '🍰',
+                title: 'Midnight Dessert Run',
+                desc: 'Ice cream, waffles, or whatever you’re craving',
+                reply: 'Sweet tooth mode activated! 🍦'
+            },
+            {
+                id: 'massage',
+                emoji: '💆‍♀️',
+                title: 'Unlimited Back & Shoulder Rubs',
+                desc: 'Zero-expiration pamper voucher just for you',
+                reply: 'Spa mode unlocked whenever you say! ✨'
+            },
+            {
+                id: 'picnic',
+                emoji: '🧺',
+                title: 'Sunset Picnic Together',
+                desc: 'Golden hour, good food, and just talking for hours',
+                reply: 'Packing the picnic basket for us! 🌸'
+            }
+        ];
+
+        const selectedIds = new Set();
+
+        function renderWishMenu() {
+            const grid = document.getElementById('wish-grid');
+            if (!grid) return;
+            grid.innerHTML = wishItems.map(item => {
+                const isSelected = selectedIds.has(item.id);
+                return `
+                    <button onclick="toggleWishItem('${item.id}')" 
+                        class="text-left p-4 rounded-2xl border transition-all duration-200 flex items-start gap-3.5 active:scale-[0.98] ${
+                            isSelected 
+                            ? 'bg-blush/90 border-terracotta shadow-sm ring-2 ring-terracotta/25' 
+                            : 'bg-white/80 hover:bg-white border-blushDeep/60'
+                        }">
+                        <span class="text-2xl sm:text-3xl shrink-0 mt-0.5">${item.emoji}</span>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-bold text-sm text-cocoa leading-snug">${item.title}</h3>
+                                <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs shrink-0 ${
+                                    isSelected ? 'bg-terracotta text-white font-bold' : 'border border-blushDeep text-transparent'
+                                }">✓</span>
+                            </div>
+                            <p class="text-xs text-cocoaLight mt-1 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            updateWishSummary();
+        }
+
+        function toggleWishItem(id) {
+            const item = wishItems.find(i => i.id === id);
+            if (selectedIds.has(id)) {
+                selectedIds.delete(id);
+            } else {
+                selectedIds.add(id);
+                if (item) showToast(item.reply, item.emoji);
+            }
+            renderWishMenu();
+        }
+
+        function clearWishes() {
+            selectedIds.clear();
+            renderWishMenu();
+        }
+
+        function updateWishSummary() {
+            const countEl = document.getElementById('wish-count');
+            const container = document.getElementById('wish-list-container');
+            const copyBtn = document.getElementById('copy-wish-btn');
+            const clearBtn = document.getElementById('clear-btn');
+
+            if (countEl) countEl.textContent = selectedIds.size;
+
+            if (selectedIds.size === 0) {
+                if (container) container.innerHTML = `<span class="italic text-cocoaLight">Tap any date or treat above to build your anniversary wish list...</span>`;
+                if (copyBtn) {
+                    copyBtn.disabled = true;
+                    copyBtn.className = 'w-full py-3 px-4 rounded-2xl font-bold text-sm transition-all flex items-center justify-center gap-2 bg-blush text-cocoaLight cursor-not-allowed';
+                }
+                if (clearBtn) clearBtn.classList.add('hidden');
+            } else {
+                const chosen = wishItems.filter(i => selectedIds.has(i.id));
+                if (container) {
+                    container.innerHTML = `
+                        <div class="flex flex-wrap gap-2">
+                            ${chosen.map(c => `
+                                <span class="inline-flex items-center gap-1.5 bg-white border border-blushDeep px-3 py-1.5 rounded-xl text-xs font-semibold text-cocoa shadow-2xs">
+                                    <span>${c.emoji}</span>
+                                    <span>${c.title}</span>
+                                </span>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+                if (copyBtn) {
+                    copyBtn.disabled = false;
+                    copyBtn.className = 'w-full py-3 px-4 rounded-2xl font-bold text-sm transition-all flex items-center justify-center gap-2 bg-terracotta hover:bg-terracottaDark active:scale-98 text-white shadow-sm cursor-pointer';
+                }
+                if (clearBtn) clearBtn.classList.remove('hidden');
+            }
+        }
+
+        function copyWishList() {
+            if (selectedIds.size === 0) return;
+            const chosen = wishItems.filter(i => selectedIds.has(i.id));
+            const listText = chosen.map(c => `• ${c.emoji} ${c.title}`).join('\n');
+            const message = `🥂 My Official Anniversary Wish List 🥂\n\nHere is what I want us to do:\n${listText}\n\nLove you! 💕`;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = message;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast('Wish list copied! Paste & send it to me 💌', '✅');
+            } catch (err) {
+                showToast('Take a quick screenshot of your wish list! 📸', '💕');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        /* =====================================================================
+           6. REASONS I LOVE YOU JAR
+           ===================================================================== */
+        const reasons = [
+            "“I love the way your laugh can instantly turn my worst day into my favorite memory.”",
+            "“I love how safe, understood, and completely myself I feel whenever I’m with you.”",
+            "“I love all the little things you do without even realizing how much they mean to me.”",
+            "“I love your kindness, your warmth, and the way you make ordinary moments feel special.”",
+            "“I love that no matter how much time passes, you’re still the person I want to tell everything to first.”",
+            "“I love you for simply being you—my favorite person, my best friend, and my home.”"
+        ];
+        let currentReasonIdx = 0;
+
+        function nextReason() {
+            const textEl = document.getElementById('reason-text');
+            if (!textEl) return;
+            textEl.style.opacity = '0';
+
+            setTimeout(() => {
+                currentReasonIdx = (currentReasonIdx + 1) % reasons.length;
+                textEl.textContent = reasons[currentReasonIdx];
+                textEl.style.opacity = '1';
+            }, 220);
+        }
+
+        /* =====================================================================
+           7. SEPARATE MEMORIES PAGE (PHOTOS & VIDEOS ONLY)
+           ===================================================================== */
+        let memoryItems = [...MEDIA_CONFIG];
+
+        function openMemoriesPage() {
+            document.getElementById('main-page').classList.add('hidden');
+            document.getElementById('memories-page').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderMemories();
+        }
+
+        function backToMainPage() {
+            document.getElementById('memories-page').classList.add('hidden');
+            document.getElementById('main-page').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderMemories() {
+            const grid = document.getElementById('memories-grid');
+            if (!grid) return;
+
+            if (memoryItems.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-card rounded-3xl p-8 text-center text-cocoaLight">
+                        No photos or videos yet—tap "+ Add Photos / Videos" above to add some! 📸
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = memoryItems.map((item, idx) => {
+                if (item.type === 'video') {
+                    return `
+                        <div class="glass-card rounded-3xl overflow-hidden flex flex-col">
+                            <video controls playsinline class="w-full h-64 object-cover bg-black/10">
+                                <source src="${item.src}">
+                            </video>
+                            <div class="p-4 text-sm font-medium text-cocoa text-center">${item.caption || 'Our Video 🎥'}</div>
+                        </div>
+                    `;
+                }
+                const fallbackList = JSON.stringify(
+                    item.baseName
+                        ? [`${item.baseName}.jpeg`, `${item.baseName}.png`, `${item.baseName}.webp`, `${item.baseName}.JPG`, `${item.baseName}.PNG`]
+                        : []
+                ).replace(/"/g, '&quot;');
+                const expectedLabel = encodeURIComponent(item.src || 'photo1.jpg');
+                return `
+                    <div onclick="openLightbox(${idx})" class="glass-card rounded-3xl overflow-hidden flex flex-col cursor-pointer group">
+                        <div class="overflow-hidden h-64 bg-blush/30">
+                            <img src="${item.src}" data-fallbacks="${fallbackList}" data-tried="0" alt="${item.caption || 'Memory'}" onerror="handleImageFallback(this, '${expectedLabel}')" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                        <div class="p-4 text-sm font-medium text-cocoa text-center">${item.caption || 'Our Memory 💕'}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleImageFallback(imgEl, encodedLabel) {
+            try {
+                const fallbacks = JSON.parse(imgEl.dataset.fallbacks || '[]');
+                const tried = parseInt(imgEl.dataset.tried || '0', 10);
+                if (tried < fallbacks.length) {
+                    imgEl.dataset.tried = String(tried + 1);
+                    imgEl.src = fallbacks[tried];
+                    return;
+                }
+            } catch (e) {}
+            imgEl.onerror = null;
+            const name = decodeURIComponent(encodedLabel || 'photo1.jpg');
+            imgEl.src = `https://placehold.co/600x400/FCE7E9/4A3B39?text=Put+${encodeURIComponent(name)}+in+folder`;
+        }
+
+        function handleMediaUpload(event) {
+            const files = Array.from(event.target.files);
+            if (!files.length) return;
+
+            files.forEach(file => {
+                const url = URL.createObjectURL(file);
+                const isVideo = file.type.startsWith('video/');
+                memoryItems.unshift({
+                    type: isVideo ? 'video' : 'photo',
+                    src: url,
+                    caption: file.name.replace(/\.[^/.]+$/, '')
+                });
+            });
+
+            renderMemories();
+            showToast(`Added ${files.length} new memor${files.length > 1 ? 'ies' : 'y'}! 📸`, '✨');
+        }
+
+        function openLightbox(idx) {
+            const item = memoryItems[idx];
+            if (!item || item.type === 'video') return;
+            document.getElementById('lightbox-img').src = item.src;
+            document.getElementById('lightbox-caption').textContent = item.caption || '';
+            document.getElementById('photo-lightbox').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('photo-lightbox').classList.add('hidden');
+        }
+
+        /* =====================================================================
+           TOAST HELPER & INITIALIZATION
+           ===================================================================== */
+        let toastTimeout = null;
+        function showToast(message, icon = '💕') {
+            const box = document.getElementById('toast-box');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+            if (!box || !msgEl || !iconEl) return;
+
+            msgEl.textContent = message;
+            iconEl.textContent = icon;
+
+            box.classList.remove('opacity-0', 'translate-y-4');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', 'translate-y-4');
+            }, 2800);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderWishMenu();
+            renderMemories();
+        });
+    </script>
+</body>
+</html>
